@@ -32,17 +32,19 @@
         }
 
         .card {
-            width: 100%;
-            perspective: 1000px;
-            cursor: pointer;
-        }
+    width: 100%;
+    perspective: 1200px;
+    cursor: pointer;
+    contain: layout;
+}
 
         .card-inner {
-            width: 100%;
-            position: relative;
-            transition: transform 0.8s;
-            transform-style: preserve-3d;
-        }
+    width: 100%;
+    position: relative;
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
 
         .card.active .card-inner {
             transform: rotateY(180deg);
