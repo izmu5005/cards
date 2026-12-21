@@ -77,6 +77,14 @@
                 grid-template-columns: 1fr;
             }
         }
+        /* Автоматическая демонстрация первой визитки */
+.card.demo .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card.demo-back .card-inner {
+    transform: rotateY(0deg);
+}
     </style>
 </head>
 
@@ -278,6 +286,34 @@
         </div>
 
     </div>
+    <script>
+window.addEventListener('load', function () {
+
+    const firstCard = document.querySelector('.card');
+
+    if (!firstCard) return;
+
+    // Небольшая задержка после открытия сайта
+    setTimeout(() => {
+
+        // Переворачиваем визитку
+        firstCard.classList.add('demo');
+
+        // Возвращаем обратно через 1 секунду
+        setTimeout(() => {
+            firstCard.classList.remove('demo');
+            firstCard.classList.add('demo-back');
+
+            setTimeout(() => {
+                firstCard.classList.remove('demo-back');
+            }, 800);
+
+        }, 1000);
+
+    }, 700);
+
+});
+</script>
 
 </body>
 </html>
